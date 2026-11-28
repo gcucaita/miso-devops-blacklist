@@ -1,7 +1,9 @@
 {
   "family": "blacklist-task",
   "networkMode": "awsvpc",
-  "requiresCompatibilities": ["FARGATE"],
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
   "runtimePlatform": {
     "cpuArchitecture": "X86_64",
     "operatingSystemFamily": "LINUX"
@@ -15,7 +17,10 @@
       "image": "<IMAGE1_NAME>",
       "essential": true,
       "portMappings": [
-        { "containerPort": 8000, "protocol": "tcp" }
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
       ],
       "secrets": [
         {
@@ -25,6 +30,10 @@
         {
           "name": "JWT_SECRET_KEY",
           "valueFrom": "arn:aws:ssm:us-east-1:945125987923:parameter/blacklist/JWT_SECRET_KEY"
+        },
+        {
+          "name": "NEW_RELIC_LICENSE_KEY",
+          "valueFrom": "arn:aws:ssm:us-east-1:945125987923:parameter/blacklist/NEW_RELIC_LICENSE_KEY"
         }
       ],
       "logConfiguration": {
@@ -35,7 +44,13 @@
           "awslogs-stream-prefix": "ecs",
           "awslogs-create-group": "true"
         }
-      }
+      },
+      "environment": [
+        {
+          "name": "NEW_RELIC_APP_NAME",
+          "value": "blacklist-api-cloud"
+        }
+      ]
     }
   ]
 }
